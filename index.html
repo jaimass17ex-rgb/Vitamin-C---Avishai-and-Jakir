@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Vital Vitamin: A Deep Dive into Vitamin C</title>
+    <style>
+        /* --- Google Font Import --- */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        /* --- CSS Variables for Easy Theming --- */
+        :root {
+            --primary-color: #FF7F50; /* Coral Orange */
+            --secondary-color: #FFD700; /* Gold Yellow */
+            --text-color: #333;
+            --bg-light: #FFF8F0;
+            --bg-white: #FFFFFF;
+            --heading-font: 'Poppins', sans-serif;
+            --body-font: 'Poppins', sans-serif;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+        }
+
+        /* --- Global Styles & Reset --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--body-font);
+            line-height: 1.7;
+            background-color: var(--bg-light);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* --- Utility Classes --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--heading-font);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 { font-size: 3.5rem; color: var(--bg-white); }
+        h2 { font-size: 2.5rem; color: var(--primary-color); text-align: center; }
+        p { margin-bottom: 1rem; }
+
+        /* --- Navigation Bar --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: background 0.3s;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .navbar .logo span {
+            color: var(--secondary-color);
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .navbar a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1557800636-894a64c1696f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80') center/cover no-repeat;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 1rem;
+        }
+        
+        #hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            font-weight: 300;
+        }
+
+        /* --- Section Styling --- */
+        #history { background: var(--bg-white); }
+        .history-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .history-content img {
+            width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* --- Functions Section --- */
+        .functions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .function-card {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .function-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        .function-card .icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        .function-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        /* --- Sources Section --- */
+        #sources { background: var(--bg-white); }
+        .source-card { text-align: left; }
+        .source-card h3 { text-align: center; }
+        .source-card ul {
+            list-style: none;
+            padding-left: 1rem;
+        }
+        .source-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        .source-card li::before {
+            content: '🍊';
+            margin-right: 10px;
+        }
+        .fun-fact {
+            margin-top: 1.5rem;
+            background: var(--bg-light);
+            padding: 1rem;
+            border-left: 4px solid var(--secondary-color);
+            border-radius: 4px;
+        }
+        
+        /* --- RDA Section --- */
+        .rda-content {
+            max-width: 800px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+        .rda-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+        .rda-table th, .rda-table td {
+            padding: 1rem;
+            text-align: left;
+        }
+        .rda-table thead {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+        .rda-table tbody tr:nth-child(even) {
+            background: var(--bg-light);
+        }
+        .rda-table tbody tr:hover {
+            background: #ffe8de;
+        }
+        
+        blockquote {
+            background: var(--bg-white);
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            font-style: italic;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow);
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+        
+        /* --- Deficiency and Fun Facts --- */
+        #deficiency { background: var(--bg-white); }
+        .symptoms-list {
+            columns: 2;
+            column-gap: 2rem;
+            list-style: none;
+            padding: 0;
+        }
+        .symptoms-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+        }
+        .symptoms-list li::before {
+            content: '⚠️';
+            margin-right: 10px;
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+        
+        .fun-facts-list li::before { content: '💡'; }
+
+        /* --- Conclusion Section --- */
+        #conclusion {
+            text-align: center;
+            background: var(--primary-color);
+            color: white;
+        }
+        #conclusion h2 { color: white; }
+        #conclusion .final-quote {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            display: inline-block;
+        }
+        
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: var(--text-color);
+            color: white;
+        }
+
+        /* --- Scroll Animations --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Responsive Design --- */
+        @media(max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            section { padding: 3rem 0; }
+            
+            .navbar .container { flex-direction: column; gap: 0.5rem; }
+            .navbar ul { display: none; /* Simple mobile view */ }
+            
+            .history-content { grid-template-columns: 1fr; }
+            .history-content img { order: -1; margin-bottom: 2rem; }
+            
+            .symptoms-list { columns: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="#hero" class="logo">Vitamin <span>C</span></a>
+            <ul>
+                <li><a href="#history">History</a></li>
+                <li><a href="#functions">Functions</a></li>
+                <li><a href="#sources">Sources</a></li>
+                <li><a href="#rda">RDA</a></li>
+                <li><a href="#deficiency">Deficiency</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <h1>The Vital Vitamin</h1>
+        <p>Unlocking the power of Vitamin C, scientifically known as Ascorbic Acid — your body's essential shield for repair, strength, and protection.</p>
+    </section>
+
+    <main>
+        <section id="history" class="fade-in">
+            <div class="container">
+                <h2>🧪 A Cure from the Sea</h2>
+                <div class="history-content">
+                    <div>
+                        <h3>The Story of Scurvy</h3>
+                        <p>In the 18th century, long sea voyages were plagued by a deadly disease called Scurvy. Sailors suffered from bleeding gums, non-healing wounds, and extreme weakness. It wasn't until scientists discovered that citrus fruits like lemons and oranges could miraculously cure them.</p>
+                        <h3>The Nobel Prize Discovery</h3>
+                        <p>In the 1920s, Hungarian biochemist Albert Szent-Györgyi isolated the powerful compound and named it <strong>Ascorbic Acid</strong>, meaning "anti-scurvy acid." A few years later, Sir Walter Haworth mapped its chemical structure. Their groundbreaking work, which earned them both the Nobel Prize, revolutionized our understanding of nutrition and medicine.</p>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1617350329124-963c6a0b73c7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Old ship on the sea">
+                </div>
+            </div>
+        </section>
+
+        <section id="what-it-is" class="fade-in">
+            <div class="container" style="text-align: center; max-width: 800px;">
+                <h2>🔬 What Exactly Is Vitamin C?</h2>
+                <p>Vitamin C is a water-soluble vitamin, which means our body can't store it for long. We need a fresh supply every single day! Chemically, it's a powerful <strong>antioxidant</strong>, neutralizing harmful free radicals that damage our cells. Think of it as a cellular bodyguard, protecting you from the inside out.</p>
+            </div>
+        </section>
+
+        <section id="functions" class="fade-in">
+            <div class="container">
+                <h2>🧍‍♂️ The Body's Natural Shield</h2>
+                <div class="functions-grid">
+                    <div class="function-card">
+                        <div class="icon">🛡️</div>
+                        <h3>Boosts Immune System</h3>
+                        <p>Empowers white blood cells to effectively fight off infections and illnesses.</p>
+                    </div>
+                    <div class="function-card">
+                        <div class="icon">✨</div>
+                        <h3>Essential for Collagen</h3>
+                        <p>Keeps skin, gums, bones, and blood vessels firm, elastic, and youthful.</p>
+                    </div>
+                    <div class="function-card">
+                        <div class="icon">🩹</div>
+                        <h3>Speeds Up Healing</h3>
+                        <p>Plays a critical role in wound healing and the repair of tissues throughout the body.</p>
+                    </div>
+                    <div class="function-card">
+                        <div class="icon">🌿</div>
+                        <h3>Enhances Iron Absorption</h3>
+                        <p>Helps your body absorb iron from plant-based foods, preventing anemia.</p>
+                    </div>
+                    <div class="function-card">
+                        <div class="icon">🦷</div>
+                        <h3>Maintains Healthy Teeth</h3>
+                        <p>Crucial for the health of your gums, cartilage, and teeth.</p>
+                    </div>
+                    <div class="function-card">
+                        <div class="icon">⏳</div>
+                        <h3>Anti-Aging Antioxidant</h3>
+                        <p>Protects against oxidative stress, delaying aging and lifestyle diseases.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sources" class="fade-in">
+            <div class="container">
+                <h2>🍊 Where Do We Find It?</h2>
+                <div class="functions-grid">
+                    <div class="function-card source-card">
+                        <h3>Top Food Sources</h3>
+                        <ul>
+                            <li>Amla (Indian Gooseberry)</li>
+                            <li>Guavas & Kiwis</li>
+                            <li>Oranges & Lemons</li>
+                            <li>Strawberries & Papaya</li>
+                            <li>Capsicum (Bell Peppers)</li>
+                            <li>Broccoli & Tomatoes</li>
+                        </ul>
+                    </div>
+                    <div class="function-card source-card">
+                        <h3>Getting the Most Vitamin C</h3>
+                        <p>Vitamin C is best consumed from fresh, raw, or lightly cooked fruits and vegetables, as heat and light can degrade it. A colorful plate is a healthy plate!</p>
+                        <div class="fun-fact">
+                            <strong>Fun Fact:</strong> The fruit of the Dog Rose (Rose Hip) contains about 20 times more Vitamin C than an orange!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="rda" class="fade-in">
+            <div class="container">
+                <h2>📏 Daily Requirement (RDA)</h2>
+                <div class="rda-content">
+                    <p>The amount of Vitamin C you need varies by age and life stage. It's measured in milligrams (mg) or International Units (IU), where 1 mg is about 16.6 IU.</p>
+                    <table class="rda-table">
+                        <thead>
+                            <tr>
+                                <th>Group</th>
+                                <th>Requirement (mg/day)</th>
+                                <th>Approx. in IU</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Infants (0–12 months)</td><td>30 mg</td><td>≈ 500 IU</td></tr>
+                            <tr><td>Children (1–8 years)</td><td>40 mg</td><td>≈ 660 IU</td></tr>
+                            <tr><td>Adults (Men)</td><td>90 mg</td><td>≈ 1500 IU</td></tr>
+                            <tr><td>Adults (Women)</td><td>75 mg</td><td>≈ 1250 IU</td></tr>
+                            <tr><td>Pregnant Women</td><td>85 mg</td><td>≈ 1400 IU</td></tr>
+                            <tr><td>Lactating Women</td><td>120 mg</td><td>≈ 2000 IU</td></tr>
+                        </tbody>
+                    </table>
+                    <blockquote>“An average adult needs around 75 to 90 mg of Vitamin C daily — that’s roughly 1250 to 1500 IU. Pregnant women need about 1400 IU, and lactating women around 2000 IU. Since Vitamin C dissolves in water and isn’t stored, we must take it every day through our diet.”</blockquote>
+                </div>
+            </div>
+        </section>
+
+        <section id="deficiency" class="fade-in">
+            <div class="container">
+                <h2>⚠️ Deficiency and Symptoms</h2>
+                <p>When we don't get enough Vitamin C, the body can't form collagen properly, leading to Scurvy. Luckily, it's easily preventable. Watch out for these signs:</p>
+                <ul class="symptoms-list">
+                    <li>Bleeding gums and loose teeth</li>
+                    <li>Dry, rough, and scaly skin</li>
+                    <li>Joint and muscle pain</li>
+                    <li>Constant fatigue and weakness</li>
+                    <li>Poor wound healing</li>
+                    <li>Frequent infections or colds</li>
+                    <li>Bruising easily</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section id="fun-facts" class="fade-in" style="background: var(--bg-light);">
+             <div class="container">
+                <h2>💡 Quick Fun Facts</h2>
+                 <ul class="symptoms-list fun-facts-list">
+                    <li>Humans are one of the few species (along with guinea pigs and bats) that cannot produce their own Vitamin C.</li>
+                    <li>Smoking and high levels of stress can deplete your body's Vitamin C levels, increasing your daily need by about 35 mg.</li>
+                    <li>In skincare, Vitamin C helps protect against sun damage and boosts the effectiveness of sunscreen.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="conclusion">
+            <div class="container">
+                <h2>🌈 Wrap-Up: More Than Immunity</h2>
+                <p>Vitamin C is a true powerhouse nutrient. It keeps our skin healthy, strengthens our bones, repairs tissues, and defends our body from oxidative stress. Just a single orange or guava a day can make a world of difference.</p>
+                <div class="final-quote">
+                    “A fruit a day keeps scurvy away — and your immunity here to stay!”
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>Website prepared by Google Gemini. Content provided for demonstration.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple script for fade-in animations on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        const fadeElements = document.querySelectorAll('.fade-in');
+        fadeElements.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
